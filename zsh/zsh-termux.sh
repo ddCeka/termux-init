@@ -81,6 +81,8 @@ source "$HOME/.config/zsh/powerlevel10k/powerlevel10k.zsh-theme"
 source "$HOME/.config/zsh/plugins/completion.zsh"
 source "$HOME/.config/zsh/plugins/history.zsh"
 source "$HOME/.config/zsh/plugins/key-bindings.zsh"
+# Autosuggest plugin
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6A7D8C,italic'
 source "$HOME/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh"
 source "$HOME/.config/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.plugin.zsh"
 source "$HOME/.config/zsh/plugins/you-should-use.zsh"

@@ -179,10 +179,6 @@ export FZF_DEFAULT_OPTS="
 export FZF_CTRL_T_COMMAND='fd -t f -HF -E=.git -E=node_modules'
 export FZF_TMUX_OPTS='-p 99%'
 
-# Colored bat
-export BAT_CACHE_PATH="$HOME/.config/bat"
-export BAT_THEME="Gotham-Adapted"
-
 # Colored man
 export MANPAGER="less -R --use-color -Dd+g -Du+b"
 
