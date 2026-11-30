@@ -9,10 +9,8 @@ gnupg
 htop
 jq
 mandoc
-perl-rename
 pup
 ripgrep
-sudo
 wget
 which
 yq
@@ -39,7 +37,6 @@ catimg
 ffmpeg
 imagemagick
 jp2a
-megatools
 monolith
 
 # Development (tools).
@@ -52,14 +49,10 @@ git-absorb
 git-cliff
 git-delta
 git-extras
-git-lfs
-help2man
 lazygit
-mono
 nodejs-lts
 openssl-tool
 patchelf
-pcre
 python
 python-lxml
 python-pynvim
@@ -76,13 +69,10 @@ colordiff
 feedr
 fdupes
 onefetch
-patchsplit
 qalc
 rlwrap
 shellcheck
-shfmt
 tealdeer
-wego
 
 # Network.
 dnsutils
