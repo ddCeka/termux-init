@@ -4,6 +4,7 @@ bat
 dust
 eza
 fd
+file
 fzf
 gnupg
 htop
@@ -11,6 +12,7 @@ jq
 mandoc
 pup
 ripgrep
+starship
 wget
 which
 yq
@@ -65,7 +67,6 @@ xmlto
 
 # Misc.
 cloneit
-colordiff
 feedr
 fdupes
 onefetch
