@@ -46,10 +46,9 @@ curl -fsSL -o ~/.zshrc https://raw.githubusercontent.com/ddCeka/termux-init/mast
 #===========================================================
 # Install Powerlevel10k Theme
 #===========================================================
-msg "Installing Powerlevel10k theme"
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/.config/zsh/powerlevel10k >/dev/null 2>&1
+msg "Installing Starship theme"
 
-curl -fsSL -o ~/.config/zsh/p10k.zsh https://raw.githubusercontent.com/ddCeka/termux-init/master/zsh/p10k.zsh
+curl -fsSL -o ~/.config/starship.toml https://raw.githubusercontent.com/ddCeka/termux-init/master/zsh/config.toml
 
 #===========================================================
 # Install Plugins
@@ -77,7 +76,6 @@ curl -fsSL -o ~/.config/zsh/functions.zsh https://raw.githubusercontent.com/ddCe
 cat << 'EOF' >> ~/.zshrc
 
 # Custom additions (Termux)
-source "$HOME/.config/zsh/powerlevel10k/powerlevel10k.zsh-theme"
 source "$HOME/.config/zsh/plugins/completion.zsh"
 source "$HOME/.config/zsh/plugins/history.zsh"
 source "$HOME/.config/zsh/plugins/key-bindings.zsh"

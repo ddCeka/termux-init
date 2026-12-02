@@ -1,22 +1,7 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.config}/zsh/powerlevel10k/p10k/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-    source "${XDG_CACHE_HOME:-$HOME/.config}/zsh/powerlevel10k/p10k/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# To customize prompt, run `p10k configure` or edit ~/.config/zsh/p10k.zsh.
-() {
-    local XDG_CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.config}/zsh
-    [[ -f ~/.config/zsh/p10k.zsh ]] && source ~/.config/zsh/p10k.zsh
-}
+### Zshrc
 
 # Deduplicate PATH and FPATH arrays automatically on re-source
 typeset -U path fpath
-
-####               ####
-#### shell options ####
-####               ####
 
 # Cd when entering just a path
 setopt auto_cd
@@ -79,6 +64,10 @@ mi=1;38;2;217;84;77:\
 *.json=38;2;184;204;228:\
 *.yml=38;2;184;204;228:\
 *.yaml=38;2;184;204;228"
+
+# Bat color
+export BAT_CACHE_PATH="$HOME/.config/bat/cache"
+export BAT_THEME="Nord"
 
 # Editor
 editor="nvim"
@@ -143,6 +132,10 @@ export WEGORC=$HOME/.config/wego/wegorc
 
 # parallel
 export PARALLEL_HOME=$HOME/.config/parallel
+
+# Starship
+export STARSHIP_CONFIG="$HOME/.config/starship/config.toml"
+export STARSHIP_CACHE="$HOME/.config/starship/cache"
 
 # hstr
 export HSTR_CONFIG=hicolor,prompt-bottom,raw-history-view
@@ -216,7 +209,6 @@ zmodload -i zsh/complist zsh/datetime zsh/stat
 #	|  __/| | |_| | (_| | | | | \__ \
 #	|_|   |_|\__,_|\__, |_|_| |_|___/
 #	               |___/
-source "$HOME/.config/zsh/powerlevel10k/powerlevel10k.zsh-theme"
 source "$HOME/.config/zsh/plugins/completion.zsh"
 source "$HOME/.config/zsh/plugins/history.zsh"
 source "$HOME/.config/zsh/plugins/key-bindings.zsh"
@@ -236,6 +228,9 @@ source "$HOME/.config/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlight
 
 # Shell integration
 [[ -f "$HOME/.local/share/scripts/shell-integration/integration.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/integration.sh"
+[[ -f "$HOME/.local/share/scripts/shell-integration/launcher.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/launcher.sh"
+[[ -f "$HOME/.local/share/scripts/shell-integration/opener.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/opener.sh"
+[[ -f "$HOME/.local/share/scripts/shell-integration/rg-tools.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/rg-tools.sh"
 
 # Block non-existent commands (typos) from ever entering history
 zshaddhistory() {
@@ -265,3 +260,37 @@ zshaddhistory() {
 export PATH
 PROMPT_EOL_MARK=""
 last_repository=
+
+eval "$(starship init zsh)"
+
+# Transient prompt: collapses past prompts to ❯ after pressing Enter
+zle-line-init() {
+    emulate -L zsh
+    [[ $CONTEXT == start ]] || return 0
+
+    while true; do
+        zle .recursive-edit
+        local -i ret=$?
+        [[ $ret == 0 && $KEYS == $'\4' ]] || break
+        [[ -o ignore_eof ]] || exit 0
+    done
+
+    local saved_prompt=$PROMPT
+    local saved_rprompt=$RPROMPT
+
+    # Render only the Starship character module (❯) when accepting a command
+    PROMPT='$(STARSHIP_KEYMAP=${KEYMAP:-} starship module character)'
+    RPROMPT=''
+    zle .reset-prompt
+
+    PROMPT=$saved_prompt
+    RPROMPT=$saved_rprompt
+
+    if (( ret )); then
+        zle .send-break
+    else
+        zle .accept-line
+    fi
+    return ret
+}
+zle -N zle-line-init

@@ -1,0 +1,130 @@
+add_newline = true
+
+# Exact 3-line Left Prompt matching both Home and Repo renders with dynamic Git host icon
+format = """
+[ ](bg:#11151C)\
+$os\
+[╱ ](fg:#6A7D8C bg:#11151C)\
+[RF ](fg:#599CAB bg:#11151C)\
+[╱ ](fg:#6A7D8C bg:#11151C)\
+$directory\
+[](fg:#11151C)
+[ ](bg:#11151C)\
+$time\
+${custom.git_host}\
+$git_branch\
+$git_status\
+$cmd_duration\
+$status\
+[](fg:#11151C)
+$character"""
+
+palette = "gotham-adapted"
+
+[palettes.gotham-adapted]
+bg_dark = "#11151C"
+ice_cyan = "#99D1CE"
+steel_cyan = "#599CAB"
+muted_slate = "#6A7D8C"
+emerald = "#34BFA0"
+amber = "#E08256"
+coral = "#D9544D"
+lavender = "#9C9FB8"
+
+# Line 1: OS Icon (' 󰯑  ')
+[os]
+disabled = false
+format = "[$symbol  ](fg:ice_cyan bg:bg_dark)"
+
+[os.symbols]
+Android = "󰯑"
+Macos = "󰯑"
+Linux = "󰯑"
+Ubuntu = "󰯑"
+Debian = "󰯑"
+Arch = "󰯑"
+Alpine = "󰯑"
+Windows = "󰯑"
+Unknown = "󰯑"
+
+# Line 1: Directory ('  ~' on home, '  ~/...' in subdirs)
+[directory]
+style = "fg:steel_cyan bg:bg_dark"
+home_symbol = "  ~"
+read_only = " 󰌾"
+read_only_style = "fg:coral bg:bg_dark"
+truncation_length = 4
+truncate_to_repo = false
+format = "[$path ](fg:ice_cyan bg:bg_dark)"
+
+[directory.substitutions]
+"  ~/" = "  ~/"
+
+# Line 2: Time (' 󱇻  22:28 ')
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:ice_cyan bg:bg_dark"
+format = "[󱇻  $time ]($style)"
+
+# Line 2: Dynamic Git Host Icon (GitHub, GitLab, Bitbucket, Codeberg, Gitea, or local Git)
+[custom.git_host]
+when = "git rev-parse --is-inside-work-tree 2>/dev/null"
+command = """
+url=$(git remote get-url origin 2>/dev/null)
+case "$url" in
+  *github*)    printf '' ;;
+  *gitlab*)    printf '' ;;
+  *bitbucket*) printf '' ;;
+  *codeberg*)  printf '' ;;
+  *gitea*)     printf '' ;;
+  *)           printf '' ;;
+esac
+"""
+style = "fg:emerald bg:bg_dark"
+format = "[╱ ](fg:muted_slate bg:bg_dark)[$output  ]($style)"
+
+# Line 2: Git Branch (' main')
+[git_branch]
+symbol = "\uE0A0 "
+style = "fg:lavender bg:bg_dark"
+truncation_length = 32
+truncation_symbol = "…"
+format = "[$symbol$branch(:$remote_branch)]($style)"
+
+# Line 2: Git Status counters (mirrors my_git_formatter)
+[git_status]
+style = "bg:bg_dark"
+conflicted = "[~$count](fg:coral bg:bg_dark)"
+ahead = "[⇡$count](fg:emerald bg:bg_dark)"
+behind = "[⇣$count](fg:emerald bg:bg_dark)"
+diverged = "[⇣$behind_count⇡$ahead_count](fg:emerald bg:bg_dark)"
+untracked = "[?$count](fg:steel_cyan bg:bg_dark)"
+stashed = "[*$count](fg:emerald bg:bg_dark)"
+modified = "[!$count](fg:amber bg:bg_dark)"
+staged = "[+$count](fg:amber bg:bg_dark)"
+deleted = "[!$count](fg:amber bg:bg_dark)"
+format = "([ $all_status$ahead_behind]($style))[ ](bg:bg_dark)"
+
+# Line 2: Command Duration (>= 3s)
+[cmd_duration]
+min_time = 3000
+style = "fg:amber bg:bg_dark"
+format = "[╱ ](fg:muted_slate bg:bg_dark)[$duration ]($style)"
+
+# Line 2: Exit Status (signals & pipe errors)
+[status]
+disabled = false
+symbol = "✘"
+sigint_symbol = "✘ INT"
+signal_symbol = "✘ "
+style = "fg:coral bg:bg_dark"
+format = "[╱ ](fg:muted_slate bg:bg_dark)[$symbol$signal_name ]($style)"
+
+# Line 3: Prompt Character
+[character]
+success_symbol = "[❯](fg:emerald)"
+error_symbol = "[❯](fg:coral)"
+vimcmd_symbol = "[❮](fg:emerald)"
+vimcmd_replace_one_symbol = "[▶](fg:emerald)"
+vimcmd_visual_symbol = "[V](fg:emerald)"

@@ -1,6 +1,4 @@
-####           ####
-#### Functions ####
-####           ####
+### Functions
 
 # require onefetch, pkg install onefetch
 function check_directory_for_new_repository() {

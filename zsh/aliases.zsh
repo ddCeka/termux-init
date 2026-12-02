@@ -1,6 +1,4 @@
-####         ####
-#### Aliases ####
-####         ####
+### Aliases
 
 # Enable color support of ls, diff, grep, dir and bat
 if [[ -x "$PREFIX/bin/dircolors" ]]; then
@@ -86,7 +84,8 @@ alias ht='htop'
 # Backup stuff (matched -J xz flags with .tar.xz filenames)
 alias tbkp='tar -cJvf /storage/emulated/0/AppManager/bootstrap/home-backup.tar.xz -C /data/data/com.termux/files ./home'
 alias trstr='tar -xJvf /storage/emulated/0/AppManager/bootstrap/home-backup.tar.xz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions'
-alias etcb='tar -cJvf "$HOME/bootstrap/etcb.tar.xz" -C "$PREFIX/etc" motd termux-login.sh'
+alias etcb='tar -cJvf /storage/emulated/0/AppManager/bootstrap/etcb.tar.xz -C /data/data/com.termux/files/usr/etc motd termux-login.sh'
+alias etcr='tar -xJvf /storage/emulated/0/AppManager/bootstrap/etcb.tar.xz -C /data/data/com.termux/files/usr/etc --recursive-unlink --preserve-permissions'
 
 # Calendar
 alias jan='cal -m January'
@@ -116,12 +115,10 @@ alias papc='pkg autoclean && pkg clean'
 if command -v apt >/dev/null 2>&1; then
     alias pkguc='pkg update && apt list --upgradable -a'
     alias pupg='pkg update && pkg upgrade'
-    alias create-pack='termux-create-package'
     alias crepo='termux-change-repo'
     alias listpkgbysize='dpkg-query -Wf '\''${Installed-Size}\t${Package}\n'\'' | sort -n'
 elif command -v pacman >/dev/null 2>&1; then
     alias fup='pacman -Syu && pacman -Fy && pacman -Scc'
-    alias create-pack='termux-create-package --pacman'
     alias paconf='$EDITOR "$PREFIX/etc/pacman.conf"'
     alias crepo='$EDITOR "$PREFIX/etc/pacman.d/mirrorlist"'
     alias pacupg='pacman -Syu'
@@ -149,13 +146,14 @@ elif command -v pacman >/dev/null 2>&1; then
 fi
 
 # Custom scripts
+alias create-pack='termux-create-package'
 alias tcenv='termux-switchenv'
 alias tvi='termux-verify-integrity'
 alias cek-dep='termux-autodep'
 alias reload='termux-reload-settings'
 alias perm='termux-setup-storage'
 alias tec='termux-elf-cleaner'
-alias open='termux-open-url'
+alias openurl='termux-open-url'
 alias lock='termux-wake-lock'
 alias unlock='termux-wake-unlock'
 alias cleaner='termux-junk-cleaner'
