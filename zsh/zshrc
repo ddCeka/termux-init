@@ -228,6 +228,7 @@ source "$HOME/.config/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlight
 
 # Shell integration
 [[ -f "$HOME/.local/share/scripts/shell-integration/integration.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/integration.sh"
+[[ -f "$HOME/.local/share/scripts/shell-integration/temp.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/temp.sh"
 [[ -f "$HOME/.local/share/scripts/shell-integration/launcher.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/launcher.sh"
 [[ -f "$HOME/.local/share/scripts/shell-integration/opener.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/opener.sh"
 [[ -f "$HOME/.local/share/scripts/shell-integration/rg-tools.sh" ]] && source "$HOME/.local/share/scripts/shell-integration/rg-tools.sh"

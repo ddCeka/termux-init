@@ -95,16 +95,16 @@ format = "[$symbol$branch(:$remote_branch)]($style)"
 # Line 2: Git Status counters (mirrors my_git_formatter)
 [git_status]
 style = "bg:bg_dark"
-conflicted = "[~$count](fg:coral bg:bg_dark)"
-ahead = "[⇡$count](fg:emerald bg:bg_dark)"
-behind = "[⇣$count](fg:emerald bg:bg_dark)"
-diverged = "[⇣$behind_count⇡$ahead_count](fg:emerald bg:bg_dark)"
-untracked = "[?$count](fg:steel_cyan bg:bg_dark)"
-stashed = "[*$count](fg:emerald bg:bg_dark)"
-modified = "[!$count](fg:amber bg:bg_dark)"
-staged = "[+$count](fg:amber bg:bg_dark)"
-deleted = "[!$count](fg:amber bg:bg_dark)"
-format = "([ $all_status$ahead_behind]($style))[ ](bg:bg_dark)"
+conflicted = "[ ~$count](fg:coral bg:bg_dark)"
+ahead = "[ ⇡$count](fg:emerald bg:bg_dark)"
+behind = "[ ⇣$count](fg:emerald bg:bg_dark)"
+diverged = "[ ⇣$behind_count ⇡$ahead_count](fg:emerald bg:bg_dark)"
+untracked = "[ ?$count](fg:steel_cyan bg:bg_dark)"
+stashed = "[ *$count](fg:emerald bg:bg_dark)"
+modified = "[ !$count](fg:amber bg:bg_dark)"
+staged = "[ +$count](fg:amber bg:bg_dark)"
+deleted = "[ !$count](fg:amber bg:bg_dark)"
+format = "([$all_status$ahead_behind]($style))[ ](bg:bg_dark)"
 
 # Line 2: Command Duration (>= 3s)
 [cmd_duration]
