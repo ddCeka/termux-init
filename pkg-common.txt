@@ -12,7 +12,6 @@ jq
 mandoc
 pup
 ripgrep
-starship
 wget
 which
 yq
@@ -53,12 +52,13 @@ git-delta
 git-extras
 lazygit
 nodejs-lts
+openssl
 openssl-tool
 patchelf
 python
 python-lxml
-python-pynvim
 python2
+starship
 termux-api
 termux-elf-cleaner
 update-info-dir
